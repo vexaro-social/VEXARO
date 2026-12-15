@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,368 +8,230 @@
 <title>VEXARO | Your World</title>
 
 <style>
-* { box-sizing: border-box; }
-
-:root {
-  --bg:#071311; --card:#10201d; --mint:#69f5ce;
-  --text:#e5fff7; --muted:#91aaa3; --border:#29443e;
+*{box-sizing:border-box}
+body{
+  margin:0;background:#071311;color:#eafff8;
+  font-family:Arial, sans-serif;
 }
-
-body {
-  margin:0; min-height:100vh; padding:24px;
-  display:flex; align-items:center; justify-content:center;
-  font-family:Arial,sans-serif; color:var(--text);
-  background:radial-gradient(ellipse at 15% 15%,#123b35 0%,transparent 42%),
-  radial-gradient(ellipse at 90% 85%,#102e31 0%,transparent 40%),var(--bg);
-  overflow-x:hidden;
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#authScreen{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:22px;
+  background:radial-gradient(circle at top,#123b32,#071311 65%);
 }
-
-.container { width:100%; max-width:420px; position:relative; z-index:1; }
-.logo { text-align:center; font-size:39px; font-weight:800; letter-spacing:9px; color:var(--mint); }
-.tagline { text-align:center; font-size:10px; letter-spacing:4px; color:var(--muted); margin:12px 0 35px; }
-
-.card {
-  padding:30px 25px; border:1px solid rgba(105,245,206,.17);
-  border-radius:25px; background:rgba(16,31,29,.88);
-  backdrop-filter:blur(18px); box-shadow:0 20px 70px rgba(0,0,0,.4);
+.auth-card{
+  width:100%;max-width:390px;padding:28px;
+  background:#10231f;border:1px solid #23483e;
+  border-radius:22px;box-shadow:0 15px 50px #0008;
 }
-
-.tabs { display:flex; padding:5px; gap:5px; border-radius:12px; background:#091714; margin-bottom:28px; }
-.tabs button { width:50%; padding:13px 5px; border:0; border-radius:9px; background:transparent; color:var(--muted); font-weight:bold; cursor:pointer; }
-.tabs button.active { background:var(--mint); color:#071311; }
-
-h2 { font-size:25px; margin:0 0 10px; }
-.description { color:var(--muted); font-size:14px; line-height:1.6; margin-bottom:25px; }
-
-input, textarea {
-  width:100%; padding:16px; margin:8px 0; border-radius:12px;
-  border:1px solid var(--border); background:#091714;
-  color:white; font-size:14px; outline:none; font-family:Arial,sans-serif;
+.logo{font-size:34px;font-weight:900;letter-spacing:5px;color:#7cf5c5}
+.tagline{color:#9bb8ad;font-size:13px;margin:8px 0 25px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{
+  flex:1;padding:12px;border:0;border-radius:10px;
+  color:#a9c5ba;background:#1b342d;
 }
-input:focus, textarea:focus { border-color:var(--mint); }
-input::placeholder, textarea::placeholder { color:#718c83; }
-textarea { min-height:145px; resize:vertical; line-height:1.5; }
-
-.action {
-  width:100%; padding:16px; margin-top:17px; border:0;
-  border-radius:12px; background:var(--mint); color:#071311;
-  font-size:13px; font-weight:800; letter-spacing:2px; cursor:pointer;
+.tabs button.active{background:#75e8bd;color:#06251b;font-weight:bold}
+.field{
+  width:100%;padding:14px;margin:7px 0;
+  border-radius:10px;border:1px solid #31574b;
+  background:#091a16;color:white;outline:none;
 }
-.action:disabled { opacity:.6; cursor:wait; }
-
-.forgot { text-align:center; color:var(--mint); font-size:13px; margin-top:22px; cursor:pointer; }
-.note { text-align:center; color:var(--muted); font-size:11px; letter-spacing:1px; margin-top:25px; }
-#status { color:var(--mint); font-size:13px; line-height:1.5; overflow-wrap:anywhere; margin-top:15px; text-align:center; }
-.hidden { display:none !important; }
-
-/* DASHBOARD */
-.card:has(#home:not(.hidden)) {
-  width:100%; max-width:none; padding:0; background:transparent;
-  border:0; box-shadow:none; backdrop-filter:none;
+.field:focus{border-color:#75e8bd}
+.primary{
+  width:100%;padding:14px;border:0;border-radius:10px;
+  background:#75e8bd;color:#06251b;font-weight:bold;margin-top:12px;
 }
-.container:has(#home:not(.hidden)) { max-width:480px; padding-bottom:85px; }
-body:has(#home:not(.hidden)) { align-items:flex-start; padding:20px 16px; }
-body:has(#home:not(.hidden)) .logo,
-body:has(#home:not(.hidden)) .tagline,
-body:has(#home:not(.hidden)) .note { display:none; }
-
-.app-top { display:flex; align-items:center; justify-content:space-between; margin:10px 0 30px; }
-.app-brand { font-size:25px; font-weight:900; letter-spacing:5px; color:var(--mint); }
-.app-brand span { font-size:15px; margin-left:5px; }
-.top-actions { display:flex; gap:10px; }
-.top-actions button {
-  width:40px; height:40px; border-radius:13px;
-  border:1px solid var(--border); background:#12231f;
-  color:var(--mint); font-size:23px; cursor:pointer;
+.secondary{
+  background:transparent;border:1px solid #31574b;
+  color:#a9c5ba;padding:10px 14px;border-radius:10px;
 }
-
-.greeting p { color:var(--mint); font-size:9px; letter-spacing:3px; }
-.greeting h2 { font-size:27px; margin:10px 0 25px; }
-
-.stories { display:flex; gap:20px; overflow-x:auto; padding:5px 0 25px; }
-.story { min-width:58px; text-align:center; }
-.story-ring {
-  width:57px; height:57px; padding:3px; border:2px solid var(--mint);
-  border-radius:50%; margin:auto auto 8px;
+.small-link{
+  display:block;text-align:center;color:#75e8bd;
+  margin-top:16px;font-size:13px;cursor:pointer;
 }
-.story-ring img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
-.story small { font-size:10px; color:#b5cbc3; }
-.add-story { display:flex; align-items:center; justify-content:center; font-size:27px; color:var(--mint); }
-
-.section-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
-.section-heading h3 { margin:0; }
-.section-heading span { color:var(--mint); font-size:11px; }
-
-.post { background:var(--card); border:1px solid var(--border); border-radius:19px; overflow:hidden; margin-bottom:22px; }
-.post-user { display:flex; align-items:center; gap:11px; padding:14px; }
-.avatar {
-  width:38px; height:38px; border-radius:50%; display:grid;
-  place-items:center; background:#23463c; color:var(--mint); font-weight:bold;
+#status{color:#ffcf83;font-size:13px;min-height:20px;margin-top:12px;overflow-wrap:anywhere}
+#appShell{min-height:100vh;padding-bottom:82px}
+.topbar{
+  position:sticky;top:0;z-index:5;
+  background:#091a16ed;backdrop-filter:blur(12px);
+  border-bottom:1px solid #1d3b32;
+  padding:15px 18px;display:flex;align-items:center;
+  justify-content:space-between;
 }
-.post-user b { font-size:13px; }
-.post-user small { display:block; color:var(--muted); font-size:10px; margin-top:4px; }
-.post-menu { margin-left:auto; color:var(--mint); }
-.post-image { width:100%; height:270px; object-fit:cover; display:block; }
-.post-details { padding:13px; }
-.post-actions { display:flex; gap:15px; margin-bottom:10px; }
-.post-actions button { background:none; border:0; color:var(--text); font-size:25px; padding:0; cursor:pointer; }
-.post-details p { font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
-.post-details small { color:var(--muted); font-size:11px; }
-
-.app-page { min-height:400px; }
-.search-box { margin-bottom:20px; }
-.explore-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
-.explore-grid img { width:100%; height:180px; object-fit:cover; border-radius:14px; }
-
-.profile-card { text-align:center; background:var(--card); border:1px solid var(--border); border-radius:22px; padding:25px 18px; }
-.profile-avatar {
-  width:85px; height:85px; border-radius:50%; display:grid; place-items:center;
-  margin:auto; font-size:35px; color:var(--mint); background:#183b32; border:2px solid var(--mint);
+.top-logo{font-weight:900;letter-spacing:3px;color:#75e8bd}
+.top-user{font-size:12px;color:#a9c5ba}
+main{max-width:650px;margin:auto;padding:18px}
+.page-title{font-size:23px;margin:8px 0 18px}
+.panel,.post,.story{
+  background:#10231f;border:1px solid #23483e;
+  border-radius:16px;padding:16px;margin-bottom:14px;
 }
-.profile-card h2 { margin:15px 0 5px; }
-.profile-card p { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
-.profile-stats { display:flex; justify-content:space-around; margin:25px 0; }
-.profile-stats b, .profile-stats small { display:block; }
-.profile-stats small { color:var(--muted); margin-top:5px; }
-
-.empty-state { text-align:center; padding:55px 15px; color:var(--muted); }
-.empty-state div { font-size:45px; color:var(--mint); }
-
-.create-card {
-  background:var(--card); border:1px solid var(--border);
-  border-radius:20px; padding:18px;
+.story-row{display:flex;gap:12px;overflow:auto;padding:5px 0 15px}
+.story{min-width:75px;text-align:center;padding:12px 8px;margin:0}
+.story-circle{
+  width:43px;height:43px;border-radius:50%;
+  margin:0 auto 7px;background:linear-gradient(135deg,#75e8bd,#317d68);
+  border:2px solid #b0ffdc;
 }
-.char-count { text-align:right; color:var(--muted); font-size:11px; }
-
-.bottom-nav {
-  position:fixed; z-index:10; bottom:12px; left:50%; transform:translateX(-50%);
-  width:min(448px,calc(100% - 24px)); display:flex; justify-content:space-around;
-  padding:10px 5px; border:1px solid var(--border); border-radius:19px;
-  background:rgba(12,29,25,.96); backdrop-filter:blur(15px);
+.story small{font-size:11px;color:#b7d2c7}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;background:#235344;color:#aaffd9;
+  font-weight:bold;
 }
-.nav-btn {
-  border:0; background:transparent; color:var(--muted);
-  display:flex; flex-direction:column; align-items:center; gap:4px;
-  min-width:48px; cursor:pointer;
+.post-name{font-weight:bold;font-size:14px}
+.post-time{font-size:11px;color:#8da99e;margin-top:4px}
+.post-caption{line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-actions{display:flex;gap:12px;margin-top:14px}
+.post-actions button{
+  background:#1b342d;border:0;color:#a9e9d0;
+  padding:9px 13px;border-radius:9px;
 }
-.nav-btn span { font-size:23px; }
-.nav-btn small { font-size:9px; }
-.nav-btn.active { color:var(--mint); }
-.create-btn span {
-  color:#071311; background:var(--mint); width:30px;
-  height:27px; border-radius:9px; font-weight:bold;
+textarea.field{min-height:130px;resize:vertical}
+.counter{font-size:12px;color:#8da99e;text-align:right}
+.profile-avatar{
+  width:76px;height:76px;border-radius:50%;
+  display:grid;place-items:center;background:#235344;
+  color:#aaffd9;font-size:30px;margin-bottom:12px;
 }
-
-@media(max-width:480px) {
-  body { padding:18px; }
-  .card { padding:25px 20px; }
-  .logo { font-size:34px; }
-  .post-image { height:240px; }
-  .greeting h2 { font-size:24px; }
-  .card:has(#home:not(.hidden)) { padding:0; }
+.stats{display:flex;gap:25px;margin-top:20px}
+.stat strong{display:block;font-size:20px}
+.stat span{font-size:12px;color:#9bb8ad}
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:space-around;
+  background:#091a16f5;border-top:1px solid #23483e;
+  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
 }
+.nav-btn{
+  border:0;background:transparent;color:#89a99c;
+  display:flex;flex-direction:column;align-items:center;
+  gap:4px;font-size:19px;min-width:54px;
+}
+.nav-btn small{font-size:10px}
+.nav-btn.active{color:#75e8bd}
+.create-btn span{
+  background:#75e8bd;color:#06251b;border-radius:12px;
+  width:34px;height:30px;display:grid;place-items:center;
+}
+.empty{color:#91aa9f;text-align:center;padding:25px 10px}
+.note{text-align:center;color:#66877a;font-size:10px;padding:15px}
 </style>
 </head>
 
 <body>
-<div class="container">
-  <div class="logo">VEXARO</div>
-  <div class="tagline">YOUR WORLD. YOUR IDENTITY.</div>
 
-  <div class="card">
-    <div class="tabs" id="tabs">
-      <button id="loginTab" class="active" type="button" onclick="showLogin()">LOGIN</button>
-      <button id="signupTab" type="button" onclick="showSignup()">SIGN UP</button>
+<section id="authScreen">
+  <div class="auth-card">
+    <div class="logo">VEXARO</div>
+    <div class="tagline">A NEW WORLD. A NEW IDENTITY. ✦</div>
+
+    <div class="tabs">
+      <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+      <button id="signupTab" onclick="showSignup()">Sign Up</button>
     </div>
 
     <div id="login">
-      <h2>Welcome back ✦</h2>
-      <p class="description">Your world is waiting. Sign in to continue.</p>
-      <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
-      <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-      <button class="action" type="button" onclick="login()">ENTER VEXARO →</button>
-      <div class="forgot" onclick="resetPassword()">Forgot password?</div>
+      <input id="loginEmail" class="field" type="email" placeholder="Email address" autocomplete="email">
+      <input id="loginPassword" class="field" type="password" placeholder="Password" autocomplete="current-password">
+      <button class="primary" onclick="login()">LOGIN</button>
+      <span class="small-link" onclick="resetPassword()">Forgot password?</span>
     </div>
 
     <div id="signup" class="hidden">
-      <h2>Create your identity ✦</h2>
-      <p class="description">Join the world of VEXARO.</p>
-      <input id="signupName" type="text" placeholder="Your name" autocomplete="name">
-      <input id="signupEmail" type="email" placeholder="Email address" autocomplete="email">
-      <input id="signupPassword" type="password" placeholder="Password (minimum 6 characters)" autocomplete="new-password">
-      <button class="action" type="button" onclick="signup()">CREATE ACCOUNT →</button>
-    </div>
-
-    <div id="home" class="hidden">
-      <div class="app-top">
-        <div class="app-brand">VEXARO<span>✦</span></div>
-        <div class="top-actions">
-          <button type="button" onclick="showPage('notifications')">♡</button>
-          <button type="button" onclick="showPage('profile')">◎</button>
-        </div>
-      </div>
-
-      <!-- HOME FEED -->
-      <div id="feedPage" class="app-page">
-        <div class="greeting">
-          <p>YOUR WORLD, YOUR SPACE</p>
-          <h2>Discover your vibe.</h2>
-        </div>
-
-        <div class="stories">
-          <div class="story">
-            <div class="story-ring add-story">+</div>
-            <small>Your story</small>
-          </div>
-          <div class="story">
-            <div class="story-ring"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Alex"></div>
-            <small>Alex</small>
-          </div>
-          <div class="story">
-            <div class="story-ring"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Sophia"></div>
-            <small>Sophia</small>
-          </div>
-          <div class="story">
-            <div class="story-ring"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="Ryan"></div>
-            <small>Ryan</small>
-          </div>
-        </div>
-
-        <div class="section-heading">
-          <h3>For you</h3>
-          <span>Latest vibes ✦</span>
-        </div>
-
-        <div id="userPosts"></div>
-
-        <!-- DEMO POSTS -->
-        <article class="post">
-          <div class="post-user">
-            <div class="avatar">A</div>
-            <div><b>Alex Morgan</b><small>@alex.morgan</small></div>
-            <span class="post-menu">•••</span>
-          </div>
-          <img class="post-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900" alt="Mountain landscape">
-          <div class="post-details">
-            <div class="post-actions">
-              <button type="button" onclick="toggleLike(this)">♡</button>
-              <button type="button">○</button>
-              <button type="button">↗</button>
-            </div>
-            <b>248 likes</b>
-            <p><b>alex.morgan</b> Somewhere between dreams and reality. ✨</p>
-            <small>Demo post</small>
-          </div>
-        </article>
-
-        <article class="post">
-          <div class="post-user">
-            <div class="avatar">S</div>
-            <div><b>Sophia Lee</b><small>@sophia.lee</small></div>
-            <span class="post-menu">•••</span>
-          </div>
-          <img class="post-image" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900" alt="Night sky">
-          <div class="post-details">
-            <div class="post-actions">
-              <button type="button" onclick="toggleLike(this)">♡</button>
-              <button type="button">○</button>
-              <button type="button">↗</button>
-            </div>
-            <b>512 likes</b>
-            <p><b>sophia.lee</b> Lost in the beauty of the night. 🌙</p>
-            <small>Demo post</small>
-          </div>
-        </article>
-      </div>
-
-      <!-- EXPLORE -->
-      <div id="explorePage" class="app-page hidden">
-        <div class="greeting">
-          <p>FIND YOUR INSPIRATION</p>
-          <h2>Explore the world.</h2>
-        </div>
-        <input type="search" placeholder="Search people and vibes..." class="search-box">
-        <div class="explore-grid">
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="Nature">
-          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=500" alt="Ocean">
-          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt="Night">
-          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500" alt="Mountains">
-          <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=500" alt="Landscape">
-          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500" alt="Lake">
-        </div>
-      </div>
-
-      <!-- CREATE POST -->
-      <div id="createPage" class="app-page hidden">
-        <div class="greeting">
-          <p>SHARE YOUR WORLD</p>
-          <h2>Create a post. ✦</h2>
-        </div>
-        <div class="create-card">
-          <p class="description">What's happening in your world?</p>
-          <textarea id="postCaption" maxlength="500" placeholder="Write your thoughts..."></textarea>
-          <div class="char-count"><span id="charCount">0</span>/500</div>
-          <button class="action" id="publishButton" type="button" onclick="publishPost()">PUBLISH POST →</button>
-        </div>
-      </div>
-
-      <!-- PROFILE -->
-      <div id="profilePage" class="app-page hidden">
-        <div class="greeting">
-          <p>YOUR PERSONAL SPACE</p>
-          <h2>My Profile.</h2>
-        </div>
-        <div class="profile-card">
-          <div class="profile-avatar">✦</div>
-          <h2 id="profileName">VEXARO User</h2>
-          <p id="profileEmail"></p>
-          <p>Creating my own world. ✨</p>
-          <div class="profile-stats">
-            <div><b id="profilePostCount">0</b><small>Posts</small></div>
-            <div><b>0</b><small>Followers</small></div>
-            <div><b>0</b><small>Following</small></div>
-          </div>
-          <button class="action" type="button" onclick="logout()">LOG OUT</button>
-        </div>
-      </div>
-
-      <!-- NOTIFICATIONS -->
-      <div id="notificationsPage" class="app-page hidden">
-        <div class="greeting">
-          <p>STAY CONNECTED</p>
-          <h2>Notifications.</h2>
-        </div>
-        <div class="empty-state">
-          <div>✦</div>
-          <h3>You're all caught up.</h3>
-          <p>Your new notifications will appear here.</p>
-        </div>
-      </div>
-
-      <nav class="bottom-nav">
-        <button class="nav-btn active" type="button" onclick="showPage('feed')" id="navFeed">
-          <span>⌂</span><small>Home</small>
-        </button>
-        <button class="nav-btn" type="button" onclick="showPage('explore')" id="navExplore">
-          <span>⌕</span><small>Explore</small>
-        </button>
-        <button class="nav-btn create-btn" type="button" onclick="showPage('create')" id="navCreate">
-          <span>＋</span><small>Create</small>
-        </button>
-        <button class="nav-btn" type="button" onclick="showPage('notifications')" id="navNotifications">
-          <span>♡</span><small>Activity</small>
-        </button>
-        <button class="nav-btn" type="button" onclick="showPage('profile')" id="navProfile">
-          <span>◉</span><small>Profile</small>
-        </button>
-      </nav>
+      <input id="signupName" class="field" type="text" placeholder="Your name" maxlength="40">
+      <input id="signupEmail" class="field" type="email" placeholder="Email address" autocomplete="email">
+      <input id="signupPassword" class="field" type="password" placeholder="Password (minimum 6 characters)" autocomplete="new-password">
+      <button class="primary" onclick="signup()">CREATE ACCOUNT</button>
     </div>
 
     <div id="status" role="status" aria-live="polite"></div>
   </div>
+</section>
 
+<section id="appShell" class="hidden">
+  <header class="topbar">
+    <div class="top-logo">VEXARO</div>
+    <div class="top-user" id="topUser">Welcome</div>
+  </header>
+
+  <main>
+    <section id="feedPage">
+      <h2 class="page-title">Your Feed ✦</h2>
+      <div class="story-row">
+        <div class="story"><div class="story-circle"></div><small>Your story</small></div>
+        <div class="story"><div class="story-circle"></div><small>Discover</small></div>
+        <div class="story"><div class="story-circle"></div><small>Moments</small></div>
+      </div>
+      <div id="postsList">
+        <div class="empty">Loading posts...</div>
+      </div>
+    </section>
+
+    <section id="explorePage" class="hidden">
+      <h2 class="page-title">Explore</h2>
+      <div class="panel">
+        <h3>Discover VEXARO</h3>
+        <p style="color:#9bb8ad">A place to share your thoughts and discover posts from the community.</p>
+      </div>
+      <div id="explorePosts"></div>
+    </section>
+
+    <section id="createPage" class="hidden">
+      <h2 class="page-title">Create Post ✦</h2>
+      <div class="panel">
+        <textarea id="postCaption" class="field" maxlength="1000" placeholder="What's on your mind?"></textarea>
+        <div class="counter"><span id="charCount">0</span>/1000</div>
+        <button id="publishButton" class="primary" onclick="publishPost()">PUBLISH POST</button>
+      </div>
+      <div id="statusCreate" role="status" style="color:#ffcf83;font-size:13px"></div>
+    </section>
+
+    <section id="profilePage" class="hidden">
+      <h2 class="page-title">Your Profile</h2>
+      <div class="panel">
+        <div class="profile-avatar" id="profileAvatar">V</div>
+        <h2 id="profileName">VEXARO User</h2>
+        <p id="profileEmail" style="color:#9bb8ad;overflow-wrap:anywhere"></p>
+        <div class="stats">
+          <div class="stat"><strong id="postCount">0</strong><span>Posts</span></div>
+          <div class="stat"><strong>✦</strong><span>VEXARO</span></div>
+        </div>
+        <button class="secondary" style="margin-top:22px" onclick="logout()">Log out</button>
+      </div>
+    </section>
+
+    <section id="notificationsPage" class="hidden">
+      <h2 class="page-title">Activity</h2>
+      <div class="panel">
+        <div class="empty">You're all caught up. ✦</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="navFeed" class="nav-btn active" onclick="showPage('feed')">
+      <span>⌂</span><small>Home</small>
+    </button>
+    <button id="navExplore" class="nav-btn" onclick="showPage('explore')">
+      <span>⌕</span><small>Explore</small>
+    </button>
+    <button id="navCreate" class="nav-btn create-btn" onclick="showPage('create')">
+      <span>+</span><small>Create</small>
+    </button>
+    <button id="navNotifications" class="nav-btn" onclick="showPage('notifications')">
+      <span>♡</span><small>Activity</small>
+    </button>
+    <button id="navProfile" class="nav-btn" onclick="showPage('profile')">
+      <span>◉</span><small>Profile</small>
+    </button>
+  </nav>
   <div class="note">A NEW WORLD. A NEW IDENTITY. ✦</div>
-</div>
+</section>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -387,8 +250,6 @@ import {
   getFirestore,
   collection,
   addDoc,
-  query,
-  orderBy,
   onSnapshot,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -408,9 +269,14 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 
 let stopPostsListener = null;
+let allPosts = [];
 
 function setStatus(message) {
   $("status").textContent = message;
+}
+
+function setCreateStatus(message) {
+  $("statusCreate").textContent = message;
 }
 
 window.showLogin = () => {
@@ -435,13 +301,16 @@ window.signup = async () => {
   const password = $("signupPassword").value;
 
   try {
-    if (!name || !email || !password) throw new Error("Please fill all fields.");
-    if (password.length < 6) throw new Error("Password must be at least 6 characters.");
+    if (!name || !email || !password) {
+      throw new Error("Please fill all fields.");
+    }
+    if (password.length < 6) {
+      throw new Error("Password must be at least 6 characters.");
+    }
 
     setStatus("Creating your account...");
     const credential = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(credential.user, { displayName: name });
-    $("profileName").textContent = name;
     setStatus("Account created successfully!");
   } catch (error) {
     setStatus(error.message);
@@ -453,7 +322,9 @@ window.login = async () => {
   const password = $("loginPassword").value;
 
   try {
-    if (!email || !password) throw new Error("Enter email and password.");
+    if (!email || !password) {
+      throw new Error("Enter email and password.");
+    }
     setStatus("Signing in...");
     await signInWithEmailAndPassword(auth, email, password);
     setStatus("Login successful!");
@@ -489,24 +360,107 @@ window.showPage = page => {
   const pages = ["feed", "explore", "create", "profile", "notifications"];
 
   pages.forEach(name => {
-    const element = $(name + "Page");
-    if (element) element.classList.toggle("hidden", name !== page);
-
+    $(name + "Page").classList.toggle("hidden", name !== page);
     const nav = $("nav" + name.charAt(0).toUpperCase() + name.slice(1));
     if (nav) nav.classList.toggle("active", name === page);
   });
 
-  setStatus("");
+  setCreateStatus("");
   window.scrollTo(0, 0);
 };
 
-window.toggleLike = button => {
-  const liked = button.textContent === "♥";
-  button.textContent = liked ? "♡" : "♥";
-  button.style.color = liked ? "#e5fff7" : "#69f5ce";
-};
+function makePost(post) {
+  const card = document.createElement("article");
+  card.className = "post";
 
-/* CREATE A TEXT POST */
+  const head = document.createElement("div");
+  head.className = "post-head";
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = (post.userName || "V").charAt(0).toUpperCase();
+
+  const info = document.createElement("div");
+  const name = document.createElement("div");
+  name.className = "post-name";
+  name.textContent = post.userName || "VEXARO User";
+
+  const time = document.createElement("div");
+  time.className = "post-time";
+  time.textContent = "VEXARO community";
+
+  info.append(name, time);
+  head.append(avatar, info);
+
+  const caption = document.createElement("div");
+  caption.className = "post-caption";
+  caption.textContent = post.caption || "";
+
+  const actions = document.createElement("div");
+  actions.className = "post-actions";
+
+  const like = document.createElement("button");
+  like.type = "button";
+  like.textContent = "♡ Like";
+  like.addEventListener("click", () => {
+    like.textContent = like.textContent === "♡ Like" ? "♥ Liked" : "♡ Like";
+  });
+
+  actions.append(like);
+  card.append(head, caption, actions);
+  return card;
+}
+
+function renderPosts(posts) {
+  const feed = $("postsList");
+  const explore = $("explorePosts");
+
+  feed.replaceChildren();
+  explore.replaceChildren();
+
+  if (!posts.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No posts yet. Be the first to create one! ✦";
+    feed.append(empty);
+    $("postCount").textContent = "0";
+    return;
+  }
+
+  posts.forEach(post => {
+    feed.append(makePost(post));
+    explore.append(makePost(post));
+  });
+
+  const myPosts = posts.filter(post => post.userId === auth.currentUser?.uid);
+  $("postCount").textContent = String(myPosts.length);
+}
+
+function startPostsListener() {
+  if (stopPostsListener) stopPostsListener();
+
+  stopPostsListener = onSnapshot(
+    collection(db, "posts"),
+    snapshot => {
+      allPosts = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      allPosts.sort((a, b) => {
+        const at = a.createdAt?.toMillis?.() || 0;
+        const bt = b.createdAt?.toMillis?.() || 0;
+        return bt - at;
+      });
+
+      renderPosts(allPosts);
+    },
+    error => {
+      $("postsList").textContent = "Could not load posts: " + error.message;
+    }
+  );
+}
+
 window.publishPost = async () => {
   const user = auth.currentUser;
   const caption = $("postCaption").value.trim();
@@ -518,8 +472,54 @@ window.publishPost = async () => {
 
     button.disabled = true;
     button.textContent = "PUBLISHING...";
-    setStatus("Publishing your post...");
+    setCreateStatus("Publishing your post...");
 
     await addDoc(collection(db, "posts"), {
       userId: user.uid,
-      userName: user.displayName || "VEXARO 
+      userName: user.displayName || "VEXARO User",
+      caption: caption,
+      createdAt: serverTimestamp()
+    });
+
+    $("postCaption").value = "";
+    $("charCount").textContent = "0";
+    setCreateStatus("Your post has been published!");
+    window.showPage("feed");
+  } catch (error) {
+    setCreateStatus(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "PUBLISH POST";
+  }
+};
+
+$("postCaption").addEventListener("input", () => {
+  $("charCount").textContent = $("postCaption").value.length;
+});
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    $("authScreen").classList.add("hidden");
+    $("appShell").classList.remove("hidden");
+
+    const displayName = user.displayName || "VEXARO User";
+    $("topUser").textContent = "Hi, " + displayName;
+    $("profileName").textContent = displayName;
+    $("profileEmail").textContent = user.email || "";
+    $("profileAvatar").textContent = displayName.charAt(0).toUpperCase();
+
+    startPostsListener();
+    window.showPage("feed");
+  } else {
+    if (stopPostsListener) stopPostsListener();
+    stopPostsListener = null;
+
+    $("appShell").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+    window.showLogin();
+  }
+});
+</script>
+
+</body>
+</html>
