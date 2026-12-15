@@ -14,11 +14,11 @@
 
 :root {
   --bg: #071311;
-  --card: #101f1d;
+  --card: #10201d;
   --mint: #69f5ce;
   --text: #e5fff7;
   --muted: #91aaa3;
-  --border: rgba(105,245,206,.17);
+  --border: #29443e;
 }
 
 body {
@@ -63,7 +63,7 @@ body {
 
 .card {
   padding: 30px 25px;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(105,245,206,.17);
   border-radius: 25px;
   background: rgba(16,31,29,.88);
   backdrop-filter: blur(18px);
@@ -88,13 +88,11 @@ body {
   color: var(--muted);
   font-weight: bold;
   letter-spacing: 1px;
-  cursor: pointer;
 }
 
 .tabs button.active {
   background: var(--mint);
   color: #071311;
-  box-shadow: 0 0 18px rgba(105,245,206,.2);
 }
 
 h2 {
@@ -114,7 +112,7 @@ input {
   padding: 16px;
   margin: 8px 0;
   border-radius: 12px;
-  border: 1px solid #29443e;
+  border: 1px solid var(--border);
   background: #091714;
   color: white;
   font-size: 14px;
@@ -123,7 +121,6 @@ input {
 
 input:focus {
   border-color: var(--mint);
-  box-shadow: 0 0 12px rgba(105,245,206,.1);
 }
 
 input::placeholder {
@@ -142,7 +139,6 @@ input::placeholder {
   font-weight: 800;
   letter-spacing: 2px;
   cursor: pointer;
-  transition: .2s;
 }
 
 .action:active {
@@ -178,44 +174,367 @@ input::placeholder {
   display: none !important;
 }
 
-.welcome-icon {
-  width: 75px;
-  height: 75px;
-  margin: 0 auto 22px;
+/* DASHBOARD */
+
+.card:has(#home:not(.hidden)) {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.container:has(#home:not(.hidden)) {
+  max-width: 480px;
+  padding-bottom: 85px;
+}
+
+body:has(#home:not(.hidden)) {
+  align-items: flex-start;
+  padding: 20px 16px;
+}
+
+body:has(#home:not(.hidden)) .logo,
+body:has(#home:not(.hidden)) .tagline,
+body:has(#home:not(.hidden)) .note {
+  display: none;
+}
+
+.app-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 30px;
+}
+
+.app-brand {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: var(--mint);
+}
+
+.app-brand span {
+  font-size: 15px;
+  margin-left: 5px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.top-actions button {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
   border: 1px solid var(--border);
-  border-radius: 22px;
+  background: #12231f;
+  color: var(--mint);
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.greeting p {
+  color: var(--mint);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.greeting h2 {
+  font-size: 27px;
+  margin: 10px 0 25px;
+}
+
+.stories {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 5px 0 25px;
+}
+
+.story {
+  min-width: 58px;
+  text-align: center;
+}
+
+.story-ring {
+  width: 57px;
+  height: 57px;
+  padding: 3px;
+  border: 2px solid var(--mint);
+  border-radius: 50%;
+  margin: auto auto 8px;
+}
+
+.story-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.story small {
+  font-size: 10px;
+  color: #b5cbc3;
+}
+
+.add-story {
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 27px;
   color: var(--mint);
-  font-size: 35px;
-  background: #0b2520;
-  box-shadow: 0 0 30px rgba(105,245,206,.1);
 }
 
-.home-title {
-  text-align: center;
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
 }
 
-.home-text {
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
+.section-heading h3 {
+  margin: 0;
 }
 
-.user-email {
-  text-align: center;
+.section-heading span {
   color: var(--mint);
+  font-size: 11px;
+}
+
+.post {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #23463c;
+  color: var(--mint);
+  font-weight: bold;
+}
+
+.post-user b {
   font-size: 13px;
+}
+
+.post-user small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.post-menu {
+  margin-left: auto;
+  color: var(--mint);
+}
+
+.post-image {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+}
+
+.post-details {
+  padding: 13px;
+}
+
+.post-actions {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.post-actions button {
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: 25px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.post-details p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.post-details small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.app-page {
+  min-height: 400px;
+}
+
+.search-box {
+  margin-bottom: 20px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 9px;
+}
+
+.explore-grid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.profile-card {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 25px 18px;
+}
+
+.profile-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  font-size: 35px;
+  color: var(--mint);
+  background: #183b32;
+  border: 2px solid var(--mint);
+}
+
+.profile-card h2 {
+  margin: 15px 0 5px;
+}
+
+.profile-card p {
+  color: var(--muted);
+  font-size: 12px;
   overflow-wrap: anywhere;
-  margin-top: 15px;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 25px 0;
+}
+
+.profile-stats b,
+.profile-stats small {
+  display: block;
+}
+
+.profile-stats small {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 55px 15px;
+  color: var(--muted);
+}
+
+.empty-state div {
+  font-size: 45px;
+  color: var(--mint);
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 10;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(448px,calc(100% - 24px));
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 5px;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: rgba(12,29,25,.96);
+  backdrop-filter: blur(15px);
+}
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 48px;
+  cursor: pointer;
+}
+
+.nav-btn span {
+  font-size: 23px;
+}
+
+.nav-btn small {
+  font-size: 9px;
+}
+
+.nav-btn.active {
+  color: var(--mint);
+}
+
+.create-btn span {
+  color: #071311;
+  background: var(--mint);
+  width: 30px;
+  height: 27px;
+  border-radius: 9px;
+  font-weight: bold;
 }
 
 @media(max-width:480px) {
-  body { padding: 18px; }
-  .card { padding: 25px 20px; }
-  .logo { font-size: 34px; }
+  body {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 25px 20px;
+  }
+
+  .logo {
+    font-size: 34px;
+  }
+
+  .post-image {
+    height: 240px;
+  }
+
+  .greeting h2 {
+    font-size: 24px;
+  }
+
+  .card:has(#home:not(.hidden)) {
+    padding: 0;
+  }
 }
 </style>
 </head>
@@ -228,6 +547,8 @@ input::placeholder {
   <div class="tagline">YOUR WORLD. YOUR IDENTITY.</div>
 
   <div class="card">
+
+    <!-- LOGIN -->
 
     <div class="tabs" id="tabs">
       <button id="loginTab" class="active"
@@ -260,6 +581,8 @@ input::placeholder {
       </div>
     </div>
 
+    <!-- SIGNUP -->
+
     <div id="signup" class="hidden">
       <h2>Create your identity ✦</h2>
       <p class="description">
@@ -283,24 +606,251 @@ input::placeholder {
       </button>
     </div>
 
+    <!-- SOCIAL DASHBOARD -->
+
     <div id="home" class="hidden">
 
-      <div class="welcome-icon">✦</div>
+      <div class="app-top">
+        <div class="app-brand">VEXARO<span>✦</span></div>
 
-      <h2 class="home-title">
-        Welcome to VEXARO
-      </h2>
+        <div class="top-actions">
+          <button onclick="showPage('notifications')">♡</button>
+          <button onclick="showPage('profile')">◎</button>
+        </div>
+      </div>
 
-      <p class="home-text">
-        Your world. Your identity.<br>
-        Your journey starts here.
-      </p>
+      <!-- HOME FEED -->
 
-      <div id="welcome" class="user-email"></div>
+      <div id="feedPage" class="app-page">
 
-      <button class="action" onclick="logout()">
-        LOG OUT
-      </button>
+        <div class="greeting">
+          <p>YOUR WORLD, YOUR SPACE</p>
+          <h2>Discover your vibe.</h2>
+        </div>
+
+        <div class="stories">
+
+          <div class="story">
+            <div class="story-ring add-story">+</div>
+            <small>Your story</small>
+          </div>
+
+          <div class="story">
+            <div class="story-ring">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Alex">
+            </div>
+            <small>Alex</small>
+          </div>
+
+          <div class="story">
+            <div class="story-ring">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Sophia">
+            </div>
+            <small>Sophia</small>
+          </div>
+
+          <div class="story">
+            <div class="story-ring">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="Ryan">
+            </div>
+            <small>Ryan</small>
+          </div>
+
+        </div>
+
+        <div class="section-heading">
+          <h3>For you</h3>
+          <span>Latest vibes ✦</span>
+        </div>
+
+        <article class="post">
+
+          <div class="post-user">
+            <div class="avatar">A</div>
+            <div>
+              <b>Alex Morgan</b>
+              <small>@alex.morgan</small>
+            </div>
+            <span class="post-menu">•••</span>
+          </div>
+
+          <img class="post-image"
+            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
+            alt="Mountain landscape">
+
+          <div class="post-details">
+
+            <div class="post-actions">
+              <button onclick="toggleLike(this)">♡</button>
+              <button onclick="showPage('notifications')">○</button>
+              <button>↗</button>
+            </div>
+
+            <b>248 likes</b>
+
+            <p>
+              <b>alex.morgan</b>
+              Somewhere between dreams and reality. ✨
+            </p>
+
+            <small>View all 18 comments</small>
+
+          </div>
+        </article>
+
+        <article class="post">
+
+          <div class="post-user">
+            <div class="avatar">S</div>
+            <div>
+              <b>Sophia Lee</b>
+              <small>@sophia.lee</small>
+            </div>
+            <span class="post-menu">•••</span>
+          </div>
+
+          <img class="post-image"
+            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900"
+            alt="Night sky">
+
+          <div class="post-details">
+
+            <div class="post-actions">
+              <button onclick="toggleLike(this)">♡</button>
+              <button>○</button>
+              <button>↗</button>
+            </div>
+
+            <b>512 likes</b>
+
+            <p>
+              <b>sophia.lee</b>
+              Lost in the beauty of the night. 🌙
+            </p>
+
+            <small>View all 32 comments</small>
+
+          </div>
+        </article>
+
+      </div>
+
+      <!-- EXPLORE -->
+
+      <div id="explorePage" class="app-page hidden">
+
+        <div class="greeting">
+          <p>FIND YOUR INSPIRATION</p>
+          <h2>Explore the world.</h2>
+        </div>
+
+        <input type="search"
+          placeholder="Search people and vibes..."
+          class="search-box">
+
+        <div class="explore-grid">
+
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="Nature">
+
+          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=500" alt="Ocean">
+
+          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt="Night">
+
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500" alt="Mountains">
+
+          <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=500" alt="Landscape">
+
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500" alt="Lake">
+
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+
+      <div id="profilePage" class="app-page hidden">
+
+        <div class="greeting">
+          <p>YOUR PERSONAL SPACE</p>
+          <h2>My Profile.</h2>
+        </div>
+
+        <div class="profile-card">
+
+          <div class="profile-avatar">✦</div>
+
+          <h2 id="profileName">VEXARO User</h2>
+
+          <p id="profileEmail"></p>
+
+          <p class="profile-bio">
+            Creating my own world. ✨
+          </p>
+
+          <div class="profile-stats">
+            <div><b>0</b><small>Posts</small></div>
+            <div><b>0</b><small>Followers</small></div>
+            <div><b>0</b><small>Following</small></div>
+          </div>
+
+          <button class="action" onclick="logout()">
+            LOG OUT
+          </button>
+
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+
+      <div id="notificationsPage" class="app-page hidden">
+
+        <div class="greeting">
+          <p>STAY CONNECTED</p>
+          <h2>Notifications.</h2>
+        </div>
+
+        <div class="empty-state">
+          <div>✦</div>
+          <h3>You're all caught up.</h3>
+          <p>Your new notifications will appear here.</p>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM NAVIGATION -->
+
+      <nav class="bottom-nav">
+
+        <button class="nav-btn active"
+          onclick="showPage('feed')" id="navFeed">
+          <span>⌂</span>
+          <small>Home</small>
+        </button>
+
+        <button class="nav-btn"
+          onclick="showPage('explore')" id="navExplore">
+          <span>⌕</span>
+          <small>Explore</small>
+        </button>
+
+        <button class="nav-btn create-btn"
+          onclick="showPage('explore')">
+          <span>＋</span>
+          <small>Create</small>
+        </button>
+
+        <button class="nav-btn"
+          onclick="showPage('notifications')" id="navNotifications">
+          <span>♡</span>
+          <small>Activity</small>
+        </button>
+
+        <button class="nav-btn"
+          onclick="showPage('profile')" id="navProfile">
+          <span>◉</span>
+          <small>Profile</small>
+        </button>
+
+      </nav>
 
     </div>
 
@@ -330,7 +880,7 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-// YOUR EXISTING FIREBASE CONFIG
+// EXISTING FIREBASE CONFIG
 
 const config = {
   apiKey: "AIzaSyCFbv-QBxr7PGhf1oovLEwH2NlqrTvRZ7U",
@@ -350,7 +900,10 @@ function status(message) {
   $("status").textContent = message;
 }
 
+// LOGIN TAB
+
 window.showLogin = () => {
+
   $("login").classList.remove("hidden");
   $("signup").classList.add("hidden");
 
@@ -360,7 +913,10 @@ window.showLogin = () => {
   status("");
 };
 
+// SIGNUP TAB
+
 window.showSignup = () => {
+
   $("signup").classList.remove("hidden");
   $("login").classList.add("hidden");
 
@@ -370,8 +926,12 @@ window.showSignup = () => {
   status("");
 };
 
+// SIGNUP
+
 window.signup = async () => {
+
   try {
+
     const name = $("signupName").value.trim();
     const email = $("signupEmail").value.trim();
     const password = $("signupPassword").value;
@@ -396,12 +956,19 @@ window.signup = async () => {
     status("Account created successfully!");
 
   } catch (error) {
+
     status(error.message);
+
   }
+
 };
 
+// LOGIN
+
 window.login = async () => {
+
   try {
+
     const email = $("loginEmail").value.trim();
     const password = $("loginPassword").value;
 
@@ -416,12 +983,19 @@ window.login = async () => {
     status("Login successful!");
 
   } catch (error) {
+
     status(error.message);
+
   }
+
 };
 
+// FORGOT PASSWORD
+
 window.resetPassword = async () => {
+
   try {
+
     const email = $("loginEmail").value.trim();
 
     if (!email) {
@@ -433,46 +1007,88 @@ window.resetPassword = async () => {
     status("Password reset email sent!");
 
   } catch (error) {
+
     status(error.message);
+
   }
+
 };
 
+// LOGOUT
+
 window.logout = async () => {
+
   try {
+
     await signOut(auth);
     status("Logged out successfully.");
+
   } catch (error) {
+
     status(error.message);
+
   }
+
 };
+
+// PAGE NAVIGATION
+
+window.showPage = (page) => {
+
+  const pages = [
+    "feed",
+    "explore",
+    "profile",
+    "notifications"
+  ];
+
+  pages.forEach(name => {
+
+    const element = $(name + "Page");
+
+    if (element) {
+      element.classList.toggle(
+        "hidden",
+        name !== page
+      );
+    }
+
+    const nav = $(
+      "nav" +
+      name.charAt(0).toUpperCase() +
+      name.slice(1)
+    );
+
+    if (nav) {
+      nav.classList.toggle(
+        "active",
+        name === page
+      );
+    }
+
+  });
+
+  window.scrollTo(0, 0);
+
+};
+
+// DEMO LIKE BUTTON
+
+window.toggleLike = (button) => {
+
+  const liked = button.textContent === "♥";
+
+  button.textContent = liked ? "♡" : "♥";
+
+  button.style.color =
+    liked ? "#e5fff7" : "#69f5ce";
+
+};
+
+// AUTH SESSION
 
 onAuthStateChanged(auth, user => {
 
   if (user) {
 
-    $("login").classList.add("hidden");
-    $("signup").classList.add("hidden");
-
-    $("home").classList.remove("hidden");
-    $("tabs").classList.add("hidden");
-
-    $("welcome").textContent =
-      "Hello, " + (user.displayName || user.email);
-
-    status("");
-
-  } else {
-
-    $("home").classList.add("hidden");
-    $("tabs").classList.remove("hidden");
-
-    showLogin();
-
-  }
-
-});
-
-</script>
-
-</body>
-</html>
+    $("login").class
