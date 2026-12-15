@@ -1,106 +1,478 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071311">
 <title>VEXARO | Your World</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10191C;color:#D5E8E4;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.container{width:100%;max-width:390px}
-.logo{text-align:center;color:#45D6C5;font-size:35px;letter-spacing:8px;font-weight:bold}
-.tag{text-align:center;font-size:10px;letter-spacing:3px;color:#A5F0DF;margin:10px 0 35px}
-.card{background:#192629;border:1px solid #29413F;border-radius:20px;padding:25px}
-.tabs{display:flex;gap:10px;margin-bottom:25px}
-.tabs button{width:50%;background:transparent;color:#A5F0DF;border:1px solid #45605D}
-.tabs button.active{background:#45D6C5;color:#10191C}
-h2{font-size:23px}
-input{width:100%;padding:15px;margin:9px 0;background:#10191C;border:1px solid #45605D;border-radius:10px;color:white}
-.action{width:100%;padding:15px;margin-top:15px;background:#45D6C5;color:#10191C;border:0;border-radius:10px;font-weight:bold}
-.note{text-align:center;color:#A5F0DF;font-size:12px;margin-top:20px}
-#status{font-size:13px;margin-top:15px;overflow-wrap:anywhere}
-.hidden{display:none}
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #071311;
+  --card: #101f1d;
+  --mint: #69f5ce;
+  --text: #e5fff7;
+  --muted: #91aaa3;
+  --border: rgba(105,245,206,.17);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 15%, #123b35 0%, transparent 42%),
+    radial-gradient(ellipse at 90% 85%, #102e31 0%, transparent 40%),
+    var(--bg);
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  text-align: center;
+  font-size: 39px;
+  font-weight: 800;
+  letter-spacing: 9px;
+  color: var(--mint);
+  text-shadow: 0 0 25px rgba(105,245,206,.3);
+}
+
+.tagline {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin: 12px 0 35px;
+}
+
+.card {
+  padding: 30px 25px;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: rgba(16,31,29,.88);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 70px rgba(0,0,0,.4);
+}
+
+.tabs {
+  display: flex;
+  padding: 5px;
+  gap: 5px;
+  border-radius: 12px;
+  background: #091714;
+  margin-bottom: 28px;
+}
+
+.tabs button {
+  width: 50%;
+  padding: 13px 5px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: var(--mint);
+  color: #071311;
+  box-shadow: 0 0 18px rgba(105,245,206,.2);
+}
+
+h2 {
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1px solid #29443e;
+  background: #091714;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 12px rgba(105,245,206,.1);
+}
+
+input::placeholder {
+  color: #718c83;
+}
+
+.action {
+  width: 100%;
+  padding: 16px;
+  margin-top: 17px;
+  border: none;
+  border-radius: 12px;
+  background: var(--mint);
+  color: #071311;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.action:active {
+  transform: scale(.98);
+}
+
+.forgot {
+  text-align: center;
+  color: var(--mint);
+  font-size: 13px;
+  margin-top: 22px;
+  cursor: pointer;
+}
+
+.note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 25px;
+}
+
+#status {
+  color: var(--mint);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.welcome-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 22px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mint);
+  font-size: 35px;
+  background: #0b2520;
+  box-shadow: 0 0 30px rgba(105,245,206,.1);
+}
+
+.home-title {
+  text-align: center;
+}
+
+.home-text {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.user-email {
+  text-align: center;
+  color: var(--mint);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin-top: 15px;
+}
+
+@media(max-width:480px) {
+  body { padding: 18px; }
+  .card { padding: 25px 20px; }
+  .logo { font-size: 34px; }
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
-<div class="logo">VEXARO</div>
-<div class="tag">YOUR WORLD. YOUR IDENTITY.</div>
-<div class="card">
-<div class="tabs">
-<button id="loginTab" class="active" onclick="showLogin()">LOGIN</button>
-<button id="signupTab" onclick="showSignup()">SIGN UP</button>
+
+  <div class="logo">VEXARO</div>
+  <div class="tagline">YOUR WORLD. YOUR IDENTITY.</div>
+
+  <div class="card">
+
+    <div class="tabs" id="tabs">
+      <button id="loginTab" class="active"
+        onclick="showLogin()">LOGIN</button>
+
+      <button id="signupTab"
+        onclick="showSignup()">SIGN UP</button>
+    </div>
+
+    <div id="login">
+      <h2>Welcome back ✦</h2>
+      <p class="description">
+        Your world is waiting. Sign in to continue.
+      </p>
+
+      <input id="loginEmail" type="email"
+        placeholder="Email address"
+        autocomplete="email">
+
+      <input id="loginPassword" type="password"
+        placeholder="Password"
+        autocomplete="current-password">
+
+      <button class="action" onclick="login()">
+        ENTER VEXARO →
+      </button>
+
+      <div class="forgot" onclick="resetPassword()">
+        Forgot password?
+      </div>
+    </div>
+
+    <div id="signup" class="hidden">
+      <h2>Create your identity ✦</h2>
+      <p class="description">
+        Join the world of VEXARO.
+      </p>
+
+      <input id="signupName" type="text"
+        placeholder="Your name"
+        autocomplete="name">
+
+      <input id="signupEmail" type="email"
+        placeholder="Email address"
+        autocomplete="email">
+
+      <input id="signupPassword" type="password"
+        placeholder="Password (minimum 6 characters)"
+        autocomplete="new-password">
+
+      <button class="action" onclick="signup()">
+        CREATE ACCOUNT →
+      </button>
+    </div>
+
+    <div id="home" class="hidden">
+
+      <div class="welcome-icon">✦</div>
+
+      <h2 class="home-title">
+        Welcome to VEXARO
+      </h2>
+
+      <p class="home-text">
+        Your world. Your identity.<br>
+        Your journey starts here.
+      </p>
+
+      <div id="welcome" class="user-email"></div>
+
+      <button class="action" onclick="logout()">
+        LOG OUT
+      </button>
+
+    </div>
+
+    <div id="status" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <div class="note">
+    A NEW WORLD. A NEW IDENTITY. ✦
+  </div>
+
 </div>
-<div id="login">
-<h2>Welcome back ✦</h2>
-<p>Enter your details to continue.</p>
-<input id="loginEmail" type="email" placeholder="Email address">
-<input id="loginPassword" type="password" placeholder="Password">
-<button class="action" onclick="login()">LOGIN</button>
-<p onclick="resetPassword()" style="text-align:center;cursor:pointer">Forgot password?</p>
-</div>
-<div id="signup" class="hidden">
-<h2>Create account ✦</h2>
-<p>Join the VEXARO community.</p>
-<input id="signupName" placeholder="Your name">
-<input id="signupEmail" type="email" placeholder="Email address">
-<input id="signupPassword" type="password" placeholder="Password (at least 6 characters)">
-<button class="action" onclick="signup()">CREATE ACCOUNT</button>
-</div>
-<div id="home" class="hidden">
-<h2>Welcome to VEXARO!</h2>
-<p id="welcome"></p>
-<button class="action" onclick="logout()">LOG OUT</button>
-</div>
-<div id="status"></div>
-</div>
-<div class="note">A new world. A new identity. ✦</div>
-</div>
+
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-const config={
-apiKey:"AIzaSyCFbv-QBxr7PGhf1oovLEwH2NlqrTvRZ7U",
-authDomain:"vexaro-socialmedia.firebaseapp.com",
-projectId:"vexaro-socialmedia",
-storageBucket:"vexaro-socialmedia.firebasestorage.app",
-messagingSenderId:"465989122611",
-appId:"1:465989122611:web:27718017b13f4dad914146"
-};
-const app=initializeApp(config);
-const auth=getAuth(app);
-const $=id=>document.getElementById(id);
-function status(t){$("status").textContent=t}
-window.showLogin=()=>{ $("login").classList.remove("hidden");$("signup").classList.add("hidden");$("loginTab").classList.add("active");$("signupTab").classList.remove("active");status("");};
-window.showSignup=()=>{$("signup").classList.remove("hidden");$("login").classList.add("hidden");$("signupTab").classList.add("active");$("loginTab").classList.remove("active");status("");};
-window.signup=async()=>{
-try{
-const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value;
-if(!name||!email||!password)throw Error("Please fill all fields.");
-const c=await createUserWithEmailAndPassword(auth,email,password);
-await updateProfile(c.user,{displayName:name});
-status("Account created successfully!");
-}catch(e){status(e.message);}
-};
-window.login=async()=>{
-try{
-await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
-status("Login successful!");
-}catch(e){status(e.message);}
-};
-window.resetPassword=async()=>{
-try{const email=$("loginEmail").value.trim();if(!email)throw Error("Enter your email first.");await sendPasswordResetEmail(auth,email);status("Password reset email sent.");}catch(e){status(e.message);}
-};
-window.logout=()=>signOut(auth);
-onAuthStateChanged(auth,user=>{
-if(user){
-$("login").classList.add("hidden");$("signup").classList.add("hidden");$("home").classList.remove("hidden");
-$("loginTab").classList.add("hidden");$("signupTab").classList.add("hidden");
-$("welcome").textContent="Hello, "+(user.displayName||user.email);
-}else{
-$("home").classList.add("hidden");$("loginTab").classList.remove("hidden");$("signupTab").classList.remove("hidden");showLogin();
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  onAuthStateChanged,
+  signOut,
+  updateProfile
 }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+// YOUR EXISTING FIREBASE CONFIG
+
+const config = {
+  apiKey: "AIzaSyCFbv-QBxr7PGhf1oovLEwH2NlqrTvRZ7U",
+  authDomain: "vexaro-socialmedia.firebaseapp.com",
+  projectId: "vexaro-socialmedia",
+  storageBucket: "vexaro-socialmedia.firebasestorage.app",
+  messagingSenderId: "465989122611",
+  appId: "1:465989122611:web:27718017b13f4dad914146"
+};
+
+const app = initializeApp(config);
+const auth = getAuth(app);
+
+const $ = id => document.getElementById(id);
+
+function status(message) {
+  $("status").textContent = message;
+}
+
+window.showLogin = () => {
+  $("login").classList.remove("hidden");
+  $("signup").classList.add("hidden");
+
+  $("loginTab").classList.add("active");
+  $("signupTab").classList.remove("active");
+
+  status("");
+};
+
+window.showSignup = () => {
+  $("signup").classList.remove("hidden");
+  $("login").classList.add("hidden");
+
+  $("signupTab").classList.add("active");
+  $("loginTab").classList.remove("active");
+
+  status("");
+};
+
+window.signup = async () => {
+  try {
+    const name = $("signupName").value.trim();
+    const email = $("signupEmail").value.trim();
+    const password = $("signupPassword").value;
+
+    if (!name || !email || !password) {
+      throw Error("Please fill all fields.");
+    }
+
+    if (password.length < 6) {
+      throw Error("Password must be at least 6 characters.");
+    }
+
+    const credential =
+      await createUserWithEmailAndPassword(
+        auth, email, password
+      );
+
+    await updateProfile(credential.user, {
+      displayName: name
+    });
+
+    status("Account created successfully!");
+
+  } catch (error) {
+    status(error.message);
+  }
+};
+
+window.login = async () => {
+  try {
+    const email = $("loginEmail").value.trim();
+    const password = $("loginPassword").value;
+
+    if (!email || !password) {
+      throw Error("Enter email and password.");
+    }
+
+    await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    status("Login successful!");
+
+  } catch (error) {
+    status(error.message);
+  }
+};
+
+window.resetPassword = async () => {
+  try {
+    const email = $("loginEmail").value.trim();
+
+    if (!email) {
+      throw Error("Enter your email first.");
+    }
+
+    await sendPasswordResetEmail(auth, email);
+
+    status("Password reset email sent!");
+
+  } catch (error) {
+    status(error.message);
+  }
+};
+
+window.logout = async () => {
+  try {
+    await signOut(auth);
+    status("Logged out successfully.");
+  } catch (error) {
+    status(error.message);
+  }
+};
+
+onAuthStateChanged(auth, user => {
+
+  if (user) {
+
+    $("login").classList.add("hidden");
+    $("signup").classList.add("hidden");
+
+    $("home").classList.remove("hidden");
+    $("tabs").classList.add("hidden");
+
+    $("welcome").textContent =
+      "Hello, " + (user.displayName || user.email);
+
+    status("");
+
+  } else {
+
+    $("home").classList.add("hidden");
+    $("tabs").classList.remove("hidden");
+
+    showLogin();
+
+  }
+
 });
+
 </script>
+
 </body>
 </html>
