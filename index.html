@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEXARO | Your World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10191C;color:#D5E8E4;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{width:100%;max-width:390px}
+.logo{text-align:center;color:#45D6C5;font-size:35px;letter-spacing:8px;font-weight:bold}
+.tag{text-align:center;font-size:10px;letter-spacing:3px;color:#A5F0DF;margin:10px 0 35px}
+.card{background:#192629;border:1px solid #29413F;border-radius:20px;padding:25px}
+.tabs{display:flex;gap:10px;margin-bottom:25px}
+.tabs button{width:50%;background:transparent;color:#A5F0DF;border:1px solid #45605D}
+.tabs button.active{background:#45D6C5;color:#10191C}
+h2{font-size:23px}
+input{width:100%;padding:15px;margin:9px 0;background:#10191C;border:1px solid #45605D;border-radius:10px;color:white}
+.action{width:100%;padding:15px;margin-top:15px;background:#45D6C5;color:#10191C;border:0;border-radius:10px;font-weight:bold}
+.note{text-align:center;color:#A5F0DF;font-size:12px;margin-top:20px}
+#status{font-size:13px;margin-top:15px;overflow-wrap:anywhere}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">VEXARO</div>
+<div class="tag">YOUR WORLD. YOUR IDENTITY.</div>
+<div class="card">
+<div class="tabs">
+<button id="loginTab" class="active" onclick="showLogin()">LOGIN</button>
+<button id="signupTab" onclick="showSignup()">SIGN UP</button>
+</div>
+<div id="login">
+<h2>Welcome back ✦</h2>
+<p>Enter your details to continue.</p>
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button class="action" onclick="login()">LOGIN</button>
+<p onclick="resetPassword()" style="text-align:center;cursor:pointer">Forgot password?</p>
+</div>
+<div id="signup" class="hidden">
+<h2>Create account ✦</h2>
+<p>Join the VEXARO community.</p>
+<input id="signupName" placeholder="Your name">
+<input id="signupEmail" type="email" placeholder="Email address">
+<input id="signupPassword" type="password" placeholder="Password (at least 6 characters)">
+<button class="action" onclick="signup()">CREATE ACCOUNT</button>
+</div>
+<div id="home" class="hidden">
+<h2>Welcome to VEXARO!</h2>
+<p id="welcome"></p>
+<button class="action" onclick="logout()">LOG OUT</button>
+</div>
+<div id="status"></div>
+</div>
+<div class="note">A new world. A new identity. ✦</div>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const config={
+apiKey:"PASTE_YOUR_FIREBASE_API_KEY",
+authDomain:"vexaro-socialmedia.firebaseapp.com",
+projectId:"vexaro-socialmedia",
+storageBucket:"vexaro-socialmedia.firebasestorage.app",
+messagingSenderId:"465989122611",
+appId:"1:465989122611:web:27718017b13f4dad914146"
+};
+const app=initializeApp(config);
+const auth=getAuth(app);
+const $=id=>document.getElementById(id);
+function status(t){$("status").textContent=t}
+window.showLogin=()=>{ $("login").classList.remove("hidden");$("signup").classList.add("hidden");$("loginTab").classList.add("active");$("signupTab").classList.remove("active");status("");};
+window.showSignup=()=>{$("signup").classList.remove("hidden");$("login").classList.add("hidden");$("signupTab").classList.add("active");$("loginTab").classList.remove("active");status("");};
+window.signup=async()=>{
+try{
+const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value;
+if(!name||!email||!password)throw Error("Please fill all fields.");
+const c=await createUserWithEmailAndPassword(auth,email,password);
+await updateProfile(c.user,{displayName:name});
+status("Account created successfully!");
+}catch(e){status(e.message);}
+};
+window.login=async()=>{
+try{
+await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
+status("Login successful!");
+}catch(e){status(e.message);}
+};
+window.resetPassword=async()=>{
+try{const email=$("loginEmail").value.trim();if(!email)throw Error("Enter your email first.");await sendPasswordResetEmail(auth,email);status("Password reset email sent.");}catch(e){status(e.message);}
+};
+window.logout=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{
+if(user){
+$("login").classList.add("hidden");$("signup").classList.add("hidden");$("home").classList.remove("hidden");
+$("loginTab").classList.add("hidden");$("signupTab").classList.add("hidden");
+$("welcome").textContent="Hello, "+(user.displayName||user.email);
+}else{
+$("home").classList.add("hidden");$("loginTab").classList.remove("hidden");$("signupTab").classList.remove("hidden");showLogin();
+}
+});
+</script>
+</body>
+</html>
