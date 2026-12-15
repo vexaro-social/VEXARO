@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,450 +10,172 @@
 * { box-sizing: border-box; }
 
 :root {
-  --bg: #071311;
-  --card: #10201d;
-  --mint: #69f5ce;
-  --text: #e5fff7;
-  --muted: #91aaa3;
-  --border: #29443e;
+  --bg:#071311; --card:#10201d; --mint:#69f5ce;
+  --text:#e5fff7; --muted:#91aaa3; --border:#29443e;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial, sans-serif;
-  color: var(--text);
-  background:
-    radial-gradient(ellipse at 15% 15%, #123b35 0%, transparent 42%),
-    radial-gradient(ellipse at 90% 85%, #102e31 0%, transparent 40%),
-    var(--bg);
-  overflow-x: hidden;
+  margin:0; min-height:100vh; padding:24px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:Arial,sans-serif; color:var(--text);
+  background:radial-gradient(ellipse at 15% 15%,#123b35 0%,transparent 42%),
+  radial-gradient(ellipse at 90% 85%,#102e31 0%,transparent 40%),var(--bg);
+  overflow-x:hidden;
 }
 
-.container {
-  width: 100%;
-  max-width: 420px;
-  position: relative;
-  z-index: 1;
-}
-
-.logo {
-  text-align: center;
-  font-size: 39px;
-  font-weight: 800;
-  letter-spacing: 9px;
-  color: var(--mint);
-  text-shadow: 0 0 25px rgba(105,245,206,.3);
-}
-
-.tagline {
-  text-align: center;
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: var(--muted);
-  margin: 12px 0 35px;
-}
+.container { width:100%; max-width:420px; position:relative; z-index:1; }
+.logo { text-align:center; font-size:39px; font-weight:800; letter-spacing:9px; color:var(--mint); }
+.tagline { text-align:center; font-size:10px; letter-spacing:4px; color:var(--muted); margin:12px 0 35px; }
 
 .card {
-  padding: 30px 25px;
-  border: 1px solid rgba(105,245,206,.17);
-  border-radius: 25px;
-  background: rgba(16,31,29,.88);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 20px 70px rgba(0,0,0,.4);
+  padding:30px 25px; border:1px solid rgba(105,245,206,.17);
+  border-radius:25px; background:rgba(16,31,29,.88);
+  backdrop-filter:blur(18px); box-shadow:0 20px 70px rgba(0,0,0,.4);
 }
 
-.tabs {
-  display: flex;
-  padding: 5px;
-  gap: 5px;
-  border-radius: 12px;
-  background: #091714;
-  margin-bottom: 28px;
+.tabs { display:flex; padding:5px; gap:5px; border-radius:12px; background:#091714; margin-bottom:28px; }
+.tabs button { width:50%; padding:13px 5px; border:0; border-radius:9px; background:transparent; color:var(--muted); font-weight:bold; cursor:pointer; }
+.tabs button.active { background:var(--mint); color:#071311; }
+
+h2 { font-size:25px; margin:0 0 10px; }
+.description { color:var(--muted); font-size:14px; line-height:1.6; margin-bottom:25px; }
+
+input, textarea {
+  width:100%; padding:16px; margin:8px 0; border-radius:12px;
+  border:1px solid var(--border); background:#091714;
+  color:white; font-size:14px; outline:none; font-family:Arial,sans-serif;
 }
-
-.tabs button {
-  width: 50%;
-  padding: 13px 5px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  font-weight: bold;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
-
-.tabs button.active {
-  background: var(--mint);
-  color: #071311;
-}
-
-h2 { font-size: 25px; margin: 0 0 10px; }
-
-.description {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 25px;
-}
-
-input {
-  width: 100%;
-  padding: 16px;
-  margin: 8px 0;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: #091714;
-  color: white;
-  font-size: 14px;
-  outline: none;
-}
-
-input:focus { border-color: var(--mint); }
-input::placeholder { color: #718c83; }
+input:focus, textarea:focus { border-color:var(--mint); }
+input::placeholder, textarea::placeholder { color:#718c83; }
+textarea { min-height:145px; resize:vertical; line-height:1.5; }
 
 .action {
-  width: 100%;
-  padding: 16px;
-  margin-top: 17px;
-  border: none;
-  border-radius: 12px;
-  background: var(--mint);
-  color: #071311;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  cursor: pointer;
+  width:100%; padding:16px; margin-top:17px; border:0;
+  border-radius:12px; background:var(--mint); color:#071311;
+  font-size:13px; font-weight:800; letter-spacing:2px; cursor:pointer;
 }
+.action:disabled { opacity:.6; cursor:wait; }
 
-.action:active { transform: scale(.98); }
-
-.forgot {
-  text-align: center;
-  color: var(--mint);
-  font-size: 13px;
-  margin-top: 22px;
-  cursor: pointer;
-}
-
-.note {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-  margin-top: 25px;
-}
-
-#status {
-  color: var(--mint);
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-  margin-top: 15px;
-  text-align: center;
-}
-
-.hidden { display: none !important; }
+.forgot { text-align:center; color:var(--mint); font-size:13px; margin-top:22px; cursor:pointer; }
+.note { text-align:center; color:var(--muted); font-size:11px; letter-spacing:1px; margin-top:25px; }
+#status { color:var(--mint); font-size:13px; line-height:1.5; overflow-wrap:anywhere; margin-top:15px; text-align:center; }
+.hidden { display:none !important; }
 
 /* DASHBOARD */
-
 .card:has(#home:not(.hidden)) {
-  width: 100%;
-  max-width: none;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
+  width:100%; max-width:none; padding:0; background:transparent;
+  border:0; box-shadow:none; backdrop-filter:none;
 }
-
-.container:has(#home:not(.hidden)) {
-  max-width: 480px;
-  padding-bottom: 85px;
-}
-
-body:has(#home:not(.hidden)) {
-  align-items: flex-start;
-  padding: 20px 16px;
-}
-
+.container:has(#home:not(.hidden)) { max-width:480px; padding-bottom:85px; }
+body:has(#home:not(.hidden)) { align-items:flex-start; padding:20px 16px; }
 body:has(#home:not(.hidden)) .logo,
 body:has(#home:not(.hidden)) .tagline,
-body:has(#home:not(.hidden)) .note {
-  display: none;
-}
+body:has(#home:not(.hidden)) .note { display:none; }
 
-.app-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 10px 0 30px;
-}
-
-.app-brand {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 5px;
-  color: var(--mint);
-}
-
-.app-brand span { font-size: 15px; margin-left: 5px; }
-
-.top-actions { display: flex; gap: 10px; }
-
+.app-top { display:flex; align-items:center; justify-content:space-between; margin:10px 0 30px; }
+.app-brand { font-size:25px; font-weight:900; letter-spacing:5px; color:var(--mint); }
+.app-brand span { font-size:15px; margin-left:5px; }
+.top-actions { display:flex; gap:10px; }
 .top-actions button {
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  border: 1px solid var(--border);
-  background: #12231f;
-  color: var(--mint);
-  font-size: 23px;
-  cursor: pointer;
+  width:40px; height:40px; border-radius:13px;
+  border:1px solid var(--border); background:#12231f;
+  color:var(--mint); font-size:23px; cursor:pointer;
 }
 
-.greeting p {
-  color: var(--mint);
-  font-size: 9px;
-  letter-spacing: 3px;
-}
+.greeting p { color:var(--mint); font-size:9px; letter-spacing:3px; }
+.greeting h2 { font-size:27px; margin:10px 0 25px; }
 
-.greeting h2 {
-  font-size: 27px;
-  margin: 10px 0 25px;
-}
-
-.stories {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  padding: 5px 0 25px;
-}
-
-.story { min-width: 58px; text-align: center; }
-
+.stories { display:flex; gap:20px; overflow-x:auto; padding:5px 0 25px; }
+.story { min-width:58px; text-align:center; }
 .story-ring {
-  width: 57px;
-  height: 57px;
-  padding: 3px;
-  border: 2px solid var(--mint);
-  border-radius: 50%;
-  margin: auto auto 8px;
+  width:57px; height:57px; padding:3px; border:2px solid var(--mint);
+  border-radius:50%; margin:auto auto 8px;
 }
+.story-ring img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.story small { font-size:10px; color:#b5cbc3; }
+.add-story { display:flex; align-items:center; justify-content:center; font-size:27px; color:var(--mint); }
 
-.story-ring img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
+.section-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+.section-heading h3 { margin:0; }
+.section-heading span { color:var(--mint); font-size:11px; }
 
-.story small { font-size: 10px; color: #b5cbc3; }
-
-.add-story {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 27px;
-  color: var(--mint);
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.section-heading h3 { margin: 0; }
-.section-heading span { color: var(--mint); font-size: 11px; }
-
-.post {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 19px;
-  overflow: hidden;
-  margin-bottom: 22px;
-}
-
-.post-user {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 14px;
-}
-
+.post { background:var(--card); border:1px solid var(--border); border-radius:19px; overflow:hidden; margin-bottom:22px; }
+.post-user { display:flex; align-items:center; gap:11px; padding:14px; }
 .avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #23463c;
-  color: var(--mint);
-  font-weight: bold;
+  width:38px; height:38px; border-radius:50%; display:grid;
+  place-items:center; background:#23463c; color:var(--mint); font-weight:bold;
 }
+.post-user b { font-size:13px; }
+.post-user small { display:block; color:var(--muted); font-size:10px; margin-top:4px; }
+.post-menu { margin-left:auto; color:var(--mint); }
+.post-image { width:100%; height:270px; object-fit:cover; display:block; }
+.post-details { padding:13px; }
+.post-actions { display:flex; gap:15px; margin-bottom:10px; }
+.post-actions button { background:none; border:0; color:var(--text); font-size:25px; padding:0; cursor:pointer; }
+.post-details p { font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
+.post-details small { color:var(--muted); font-size:11px; }
 
-.post-user b { font-size: 13px; }
+.app-page { min-height:400px; }
+.search-box { margin-bottom:20px; }
+.explore-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
+.explore-grid img { width:100%; height:180px; object-fit:cover; border-radius:14px; }
 
-.post-user small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 4px;
-}
-
-.post-menu { margin-left: auto; color: var(--mint); }
-
-.post-image {
-  width: 100%;
-  height: 270px;
-  object-fit: cover;
-  display: block;
-}
-
-.post-details { padding: 13px; }
-.post-actions { display: flex; gap: 15px; margin-bottom: 10px; }
-
-.post-actions button {
-  background: none;
-  border: 0;
-  color: var(--text);
-  font-size: 25px;
-  padding: 0;
-  cursor: pointer;
-}
-
-.post-details p { font-size: 12px; line-height: 1.6; }
-.post-details small { color: var(--muted); font-size: 11px; }
-
-.app-page { min-height: 400px; }
-.search-box { margin-bottom: 20px; }
-
-.explore-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 9px;
-}
-
-.explore-grid img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 14px;
-}
-
-.profile-card {
-  text-align: center;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 25px 18px;
-}
-
+.profile-card { text-align:center; background:var(--card); border:1px solid var(--border); border-radius:22px; padding:25px 18px; }
 .profile-avatar {
-  width: 85px;
-  height: 85px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  margin: auto;
-  font-size: 35px;
-  color: var(--mint);
-  background: #183b32;
-  border: 2px solid var(--mint);
+  width:85px; height:85px; border-radius:50%; display:grid; place-items:center;
+  margin:auto; font-size:35px; color:var(--mint); background:#183b32; border:2px solid var(--mint);
 }
+.profile-card h2 { margin:15px 0 5px; }
+.profile-card p { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+.profile-stats { display:flex; justify-content:space-around; margin:25px 0; }
+.profile-stats b, .profile-stats small { display:block; }
+.profile-stats small { color:var(--muted); margin-top:5px; }
 
-.profile-card h2 { margin: 15px 0 5px; }
+.empty-state { text-align:center; padding:55px 15px; color:var(--muted); }
+.empty-state div { font-size:45px; color:var(--mint); }
 
-.profile-card p {
-  color: var(--muted);
-  font-size: 12px;
-  overflow-wrap: anywhere;
+.create-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:20px; padding:18px;
 }
-
-.profile-stats {
-  display: flex;
-  justify-content: space-around;
-  margin: 25px 0;
-}
-
-.profile-stats b, .profile-stats small { display: block; }
-.profile-stats small { color: var(--muted); margin-top: 5px; }
-
-.empty-state {
-  text-align: center;
-  padding: 55px 15px;
-  color: var(--muted);
-}
-
-.empty-state div { font-size: 45px; color: var(--mint); }
+.char-count { text-align:right; color:var(--muted); font-size:11px; }
 
 .bottom-nav {
-  position: fixed;
-  z-index: 10;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(448px,calc(100% - 24px));
-  display: flex;
-  justify-content: space-around;
-  padding: 10px 5px;
-  border: 1px solid var(--border);
-  border-radius: 19px;
-  background: rgba(12,29,25,.96);
-  backdrop-filter: blur(15px);
+  position:fixed; z-index:10; bottom:12px; left:50%; transform:translateX(-50%);
+  width:min(448px,calc(100% - 24px)); display:flex; justify-content:space-around;
+  padding:10px 5px; border:1px solid var(--border); border-radius:19px;
+  background:rgba(12,29,25,.96); backdrop-filter:blur(15px);
 }
-
 .nav-btn {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  min-width: 48px;
-  cursor: pointer;
+  border:0; background:transparent; color:var(--muted);
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  min-width:48px; cursor:pointer;
 }
-
-.nav-btn span { font-size: 23px; }
-.nav-btn small { font-size: 9px; }
-.nav-btn.active { color: var(--mint); }
-
+.nav-btn span { font-size:23px; }
+.nav-btn small { font-size:9px; }
+.nav-btn.active { color:var(--mint); }
 .create-btn span {
-  color: #071311;
-  background: var(--mint);
-  width: 30px;
-  height: 27px;
-  border-radius: 9px;
-  font-weight: bold;
+  color:#071311; background:var(--mint); width:30px;
+  height:27px; border-radius:9px; font-weight:bold;
 }
 
 @media(max-width:480px) {
-  body { padding: 18px; }
-  .card { padding: 25px 20px; }
-  .logo { font-size: 34px; }
-  .post-image { height: 240px; }
-  .greeting h2 { font-size: 24px; }
-  .card:has(#home:not(.hidden)) { padding: 0; }
+  body { padding:18px; }
+  .card { padding:25px 20px; }
+  .logo { font-size:34px; }
+  .post-image { height:240px; }
+  .greeting h2 { font-size:24px; }
+  .card:has(#home:not(.hidden)) { padding:0; }
 }
 </style>
 </head>
 
 <body>
 <div class="container">
-
   <div class="logo">VEXARO</div>
   <div class="tagline">YOUR WORLD. YOUR IDENTITY.</div>
 
   <div class="card">
-
     <div class="tabs" id="tabs">
       <button id="loginTab" class="active" type="button" onclick="showLogin()">LOGIN</button>
       <button id="signupTab" type="button" onclick="showSignup()">SIGN UP</button>
@@ -463,10 +184,8 @@ body:has(#home:not(.hidden)) .note {
     <div id="login">
       <h2>Welcome back ✦</h2>
       <p class="description">Your world is waiting. Sign in to continue.</p>
-
       <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
       <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-
       <button class="action" type="button" onclick="login()">ENTER VEXARO →</button>
       <div class="forgot" onclick="resetPassword()">Forgot password?</div>
     </div>
@@ -474,16 +193,13 @@ body:has(#home:not(.hidden)) .note {
     <div id="signup" class="hidden">
       <h2>Create your identity ✦</h2>
       <p class="description">Join the world of VEXARO.</p>
-
       <input id="signupName" type="text" placeholder="Your name" autocomplete="name">
       <input id="signupEmail" type="email" placeholder="Email address" autocomplete="email">
       <input id="signupPassword" type="password" placeholder="Password (minimum 6 characters)" autocomplete="new-password">
-
       <button class="action" type="button" onclick="signup()">CREATE ACCOUNT →</button>
     </div>
 
     <div id="home" class="hidden">
-
       <div class="app-top">
         <div class="app-brand">VEXARO<span>✦</span></div>
         <div class="top-actions">
@@ -492,6 +208,7 @@ body:has(#home:not(.hidden)) .note {
         </div>
       </div>
 
+      <!-- HOME FEED -->
       <div id="feedPage" class="app-page">
         <div class="greeting">
           <p>YOUR WORLD, YOUR SPACE</p>
@@ -504,21 +221,15 @@ body:has(#home:not(.hidden)) .note {
             <small>Your story</small>
           </div>
           <div class="story">
-            <div class="story-ring">
-              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Alex">
-            </div>
+            <div class="story-ring"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Alex"></div>
             <small>Alex</small>
           </div>
           <div class="story">
-            <div class="story-ring">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Sophia">
-            </div>
+            <div class="story-ring"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Sophia"></div>
             <small>Sophia</small>
           </div>
           <div class="story">
-            <div class="story-ring">
-              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="Ryan">
-            </div>
+            <div class="story-ring"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="Ryan"></div>
             <small>Ryan</small>
           </div>
         </div>
@@ -528,6 +239,9 @@ body:has(#home:not(.hidden)) .note {
           <span>Latest vibes ✦</span>
         </div>
 
+        <div id="userPosts"></div>
+
+        <!-- DEMO POSTS -->
         <article class="post">
           <div class="post-user">
             <div class="avatar">A</div>
@@ -538,12 +252,12 @@ body:has(#home:not(.hidden)) .note {
           <div class="post-details">
             <div class="post-actions">
               <button type="button" onclick="toggleLike(this)">♡</button>
-              <button type="button" onclick="showPage('notifications')">○</button>
+              <button type="button">○</button>
               <button type="button">↗</button>
             </div>
             <b>248 likes</b>
             <p><b>alex.morgan</b> Somewhere between dreams and reality. ✨</p>
-            <small>View all 18 comments</small>
+            <small>Demo post</small>
           </div>
         </article>
 
@@ -562,11 +276,12 @@ body:has(#home:not(.hidden)) .note {
             </div>
             <b>512 likes</b>
             <p><b>sophia.lee</b> Lost in the beauty of the night. 🌙</p>
-            <small>View all 32 comments</small>
+            <small>Demo post</small>
           </div>
         </article>
       </div>
 
+      <!-- EXPLORE -->
       <div id="explorePage" class="app-page hidden">
         <div class="greeting">
           <p>FIND YOUR INSPIRATION</p>
@@ -583,6 +298,21 @@ body:has(#home:not(.hidden)) .note {
         </div>
       </div>
 
+      <!-- CREATE POST -->
+      <div id="createPage" class="app-page hidden">
+        <div class="greeting">
+          <p>SHARE YOUR WORLD</p>
+          <h2>Create a post. ✦</h2>
+        </div>
+        <div class="create-card">
+          <p class="description">What's happening in your world?</p>
+          <textarea id="postCaption" maxlength="500" placeholder="Write your thoughts..."></textarea>
+          <div class="char-count"><span id="charCount">0</span>/500</div>
+          <button class="action" id="publishButton" type="button" onclick="publishPost()">PUBLISH POST →</button>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
       <div id="profilePage" class="app-page hidden">
         <div class="greeting">
           <p>YOUR PERSONAL SPACE</p>
@@ -594,7 +324,7 @@ body:has(#home:not(.hidden)) .note {
           <p id="profileEmail"></p>
           <p>Creating my own world. ✨</p>
           <div class="profile-stats">
-            <div><b>0</b><small>Posts</small></div>
+            <div><b id="profilePostCount">0</b><small>Posts</small></div>
             <div><b>0</b><small>Followers</small></div>
             <div><b>0</b><small>Following</small></div>
           </div>
@@ -602,6 +332,7 @@ body:has(#home:not(.hidden)) .note {
         </div>
       </div>
 
+      <!-- NOTIFICATIONS -->
       <div id="notificationsPage" class="app-page hidden">
         <div class="greeting">
           <p>STAY CONNECTED</p>
@@ -621,7 +352,7 @@ body:has(#home:not(.hidden)) .note {
         <button class="nav-btn" type="button" onclick="showPage('explore')" id="navExplore">
           <span>⌕</span><small>Explore</small>
         </button>
-        <button class="nav-btn create-btn" type="button" onclick="showPage('explore')">
+        <button class="nav-btn create-btn" type="button" onclick="showPage('create')" id="navCreate">
           <span>＋</span><small>Create</small>
         </button>
         <button class="nav-btn" type="button" onclick="showPage('notifications')" id="navNotifications">
@@ -631,7 +362,6 @@ body:has(#home:not(.hidden)) .note {
           <span>◉</span><small>Profile</small>
         </button>
       </nav>
-
     </div>
 
     <div id="status" role="status" aria-live="polite"></div>
@@ -653,6 +383,16 @@ import {
   updateProfile
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  query,
+  orderBy,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 const config = {
   apiKey: "AIzaSyCFbv-QBxr7PGhf1oovLEwH2NlqrTvRZ7U",
   authDomain: "vexaro-socialmedia.firebaseapp.com",
@@ -664,7 +404,10 @@ const config = {
 
 const app = initializeApp(config);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const $ = id => document.getElementById(id);
+
+let stopPostsListener = null;
 
 function setStatus(message) {
   $("status").textContent = message;
@@ -692,27 +435,14 @@ window.signup = async () => {
   const password = $("signupPassword").value;
 
   try {
-    if (!name || !email || !password) {
-      throw new Error("Please fill all fields.");
-    }
-
-    if (password.length < 6) {
-      throw new Error("Password must be at least 6 characters.");
-    }
+    if (!name || !email || !password) throw new Error("Please fill all fields.");
+    if (password.length < 6) throw new Error("Password must be at least 6 characters.");
 
     setStatus("Creating your account...");
-
-    const credential = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
-
-    await updateProfile(credential.user, {
-      displayName: name
-    });
-
+    const credential = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(credential.user, { displayName: name });
     $("profileName").textContent = name;
     setStatus("Account created successfully!");
-
   } catch (error) {
     setStatus(error.message);
   }
@@ -723,16 +453,10 @@ window.login = async () => {
   const password = $("loginPassword").value;
 
   try {
-    if (!email || !password) {
-      throw new Error("Enter email and password.");
-    }
-
+    if (!email || !password) throw new Error("Enter email and password.");
     setStatus("Signing in...");
-
     await signInWithEmailAndPassword(auth, email, password);
-
     setStatus("Login successful!");
-
   } catch (error) {
     setStatus(error.message);
   }
@@ -742,13 +466,9 @@ window.resetPassword = async () => {
   const email = $("loginEmail").value.trim();
 
   try {
-    if (!email) {
-      throw new Error("Enter your email first.");
-    }
-
+    if (!email) throw new Error("Enter your email first.");
     await sendPasswordResetEmail(auth, email);
     setStatus("Password reset email sent!");
-
   } catch (error) {
     setStatus(error.message);
   }
@@ -756,6 +476,8 @@ window.resetPassword = async () => {
 
 window.logout = async () => {
   try {
+    if (stopPostsListener) stopPostsListener();
+    stopPostsListener = null;
     await signOut(auth);
     setStatus("Logged out successfully.");
   } catch (error) {
@@ -764,20 +486,17 @@ window.logout = async () => {
 };
 
 window.showPage = page => {
-  const pages = ["feed", "explore", "profile", "notifications"];
+  const pages = ["feed", "explore", "create", "profile", "notifications"];
 
   pages.forEach(name => {
     const element = $(name + "Page");
-    if (element) {
-      element.classList.toggle("hidden", name !== page);
-    }
+    if (element) element.classList.toggle("hidden", name !== page);
 
     const nav = $("nav" + name.charAt(0).toUpperCase() + name.slice(1));
-    if (nav) {
-      nav.classList.toggle("active", name === page);
-    }
+    if (nav) nav.classList.toggle("active", name === page);
   });
 
+  setStatus("");
   window.scrollTo(0, 0);
 };
 
@@ -787,33 +506,20 @@ window.toggleLike = button => {
   button.style.color = liked ? "#e5fff7" : "#69f5ce";
 };
 
-onAuthStateChanged(auth, user => {
-  if (user) {
-    $("login").classList.add("hidden");
-    $("signup").classList.add("hidden");
-    $("tabs").classList.add("hidden");
+/* CREATE A TEXT POST */
+window.publishPost = async () => {
+  const user = auth.currentUser;
+  const caption = $("postCaption").value.trim();
+  const button = $("publishButton");
 
-    $("home").classList.remove("hidden");
+  try {
+    if (!user) throw new Error("Please login first.");
+    if (!caption) throw new Error("Write something before publishing.");
 
-    $("profileName").textContent =
-      user.displayName || "VEXARO User";
+    button.disabled = true;
+    button.textContent = "PUBLISHING...";
+    setStatus("Publishing your post...");
 
-    $("profileEmail").textContent = user.email || "";
-
-    window.showPage("feed");
-
-  } else {
-    $("home").classList.add("hidden");
-    $("tabs").classList.remove("hidden");
-
-    $("login").classList.remove("hidden");
-    $("signup").classList.add("hidden");
-
-    $("loginTab").classList.add("active");
-    $("signupTab").classList.remove("active");
-  }
-});
-
-</script>
-</body>
-</html>
+    await addDoc(collection(db, "posts"), {
+      userId: user.uid,
+      userName: user.displayName || "VEXARO 
